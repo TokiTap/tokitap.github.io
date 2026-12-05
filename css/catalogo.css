@@ -1,7 +1,7 @@
 /* ===== Stickers del catálogo (se dibujan con js/catalogo.js) ===== */
-.stk-box{container-type:inline-size;aspect-ratio:360/380;border-radius:var(--r);display:grid;place-items:center;overflow:hidden}
-.stk-box>.stk{--u:calc(100cqw / 360)}
-.stk{position:relative;flex:none;box-sizing:border-box;overflow:hidden;text-align:center;line-height:1.1;box-shadow:0 10px 24px -10px rgba(31,44,59,.45);font-family:var(--font)}
+.stk-box{container-type:inline-size;aspect-ratio:1/1;border-radius:var(--r);display:grid;place-items:center;overflow:hidden}
+.stk-box>.stk{--u:calc(100cqw / 420)}
+.stk{position:relative;flex:none;box-sizing:border-box;overflow:hidden;text-align:center;line-height:1.1;box-shadow:0 8px 18px -10px rgba(31,44,59,.45);font-family:var(--font)}
 .stk svg{display:block;flex:none}
 .stk__top,.stk__bot{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}
 .stk__top{justify-content:flex-end}
@@ -15,7 +15,8 @@
 .cat-hero h1{font-size:clamp(2.3rem,5vw,3.6rem)}
 .cat-hero .lead{margin:18px 0 0;max-width:640px}
 .cat-tools{display:grid;gap:26px;padding:10px 0 34px}
-.cat-tools>div{min-width:0}  /* sin esto, la fila de paletas ensancha toda la página en celular */
+.cat-tools>div{min-width:0}
+body{overflow-x:clip}  /* respaldo: nada puede ensanchar la página */  /* sin esto, la fila de paletas ensancha toda la página en celular */
 .cat-tools h2{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
 .pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
 .pal{font:inherit;text-align:left;display:grid;gap:2px;background:var(--white);border:2px solid transparent;border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--navy);transition:border-color .2s,transform .2s}
@@ -30,6 +31,7 @@
 .fchip:hover{border-color:var(--teal)}
 .fchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white)}
 .pal:focus-visible,.fchip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.cat-count b{color:var(--navy);font-weight:600}
 .cat-count{font-size:.9rem;color:var(--muted);margin-bottom:18px}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .stk-card{background:var(--white);border-radius:var(--r-lg);padding:16px 16px 20px;display:flex;flex-direction:column;gap:14px}
@@ -92,8 +94,13 @@
   .cat-cta .btn{width:100%}
 }
 @media (max-width:520px){
-  .pals{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 20px 6px;margin-inline:-20px;scrollbar-width:none;scroll-padding-inline:20px}
-  .pal{flex:0 0 138px;scroll-snap-align:start;padding:10px 12px}
-  .pal small{font-size:.72rem}
+  /* paletas como píldoras: puntos + nombre; la descripción se muestra arriba de los diseños */
+  .pals{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 20px 8px;margin-inline:-20px;scrollbar-width:none;scroll-padding-inline:20px}
+  .pal{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;scroll-snap-align:start;min-height:44px}
+  .pal:hover{transform:none}
+  .pal__dots{margin:0}
+  .pal__dots i{width:18px;height:18px;margin-right:-5px}
+  .pal b{font-size:.86rem;white-space:nowrap}
+  .pal small{display:none}
   .cat-cta{padding:32px 24px}
 }

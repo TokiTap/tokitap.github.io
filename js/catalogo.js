@@ -199,7 +199,7 @@
         "<p>" + FORMAS[d.forma].nombre + " " + FORMAS[d.forma].medida + " · " + estilo(d) + "</p><p>" + d.lugar + "</p></div>" +
         '<a class="btn btn--sm btn--dark" href="' + waLink(msg) + '"' + (hasWa ? ' target="_blank" rel="noopener"' : "") + ">Lo quiero</a></article>";
     }).join("") || '<p class="cat-empty">No hay diseños con esa combinación. Prueba con otra forma.</p>';
-    document.getElementById("cat-count").textContent = lista.length + (lista.length === 1 ? " diseño" : " diseños") + " · paleta " + p.nombre;
+    document.getElementById("cat-count").innerHTML = lista.length + (lista.length === 1 ? " diseño" : " diseños") + " · paleta <b>" + p.nombre + "</b> · " + p.para;
     document.querySelectorAll("[data-g]").forEach(function (b) { b.setAttribute("aria-pressed", String(estado[b.dataset.g] === b.dataset.v)); });
     if (history.replaceState) {
       var s = new URLSearchParams();
