@@ -1,0 +1,67 @@
+/* ===== Stickers del catálogo (se dibujan con js/catalogo.js) ===== */
+.stk-box{container-type:inline-size;aspect-ratio:360/380;border-radius:var(--r);display:grid;place-items:center;overflow:hidden}
+.stk-box>.stk{--u:calc(100cqw / 360)}
+.stk{position:relative;flex:none;box-sizing:border-box;overflow:hidden;text-align:center;line-height:1.1;box-shadow:0 10px 24px -10px rgba(31,44,59,.45);font-family:var(--font)}
+.stk svg{display:block;flex:none}
+.stk__top,.stk__bot{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.stk__top{justify-content:flex-end}
+.stk__r{position:absolute}
+.stk__txt{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
+.stk__t{font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.stk__c{font-weight:500}
+
+/* ===== Página del catálogo ===== */
+.cat-hero{padding:70px 0 30px}
+.cat-hero h1{font-size:clamp(2.3rem,5vw,3.6rem)}
+.cat-hero .lead{margin:18px 0 0;max-width:640px}
+.cat-tools{display:grid;gap:26px;padding:10px 0 34px}
+.cat-tools h2{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.pal{font:inherit;text-align:left;display:grid;gap:2px;background:var(--white);border:2px solid transparent;border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--navy);transition:border-color .2s,transform .2s}
+.pal:hover{transform:translateY(-2px)}
+.pal[aria-pressed="true"]{border-color:var(--navy)}
+.pal b{font-size:.95rem}
+.pal small{font-size:.76rem;color:var(--muted);line-height:1.35}
+.pal__dots{display:flex;margin-bottom:6px}
+.pal__dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--white);margin-right:-6px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{font:inherit;font-size:.86rem;font-weight:500;color:var(--navy);background:var(--white);border:1.5px solid rgba(47,65,86,.15);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.fchip:hover{border-color:var(--teal)}
+.fchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.pal:focus-visible,.fchip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.cat-count{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.stk-card{background:var(--white);border-radius:var(--r-lg);padding:16px 16px 20px;display:flex;flex-direction:column;gap:14px}
+.stk-card__info{flex:1;padding:0 4px}
+.stk-card h3{font-size:1.05rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stk-code{font-size:.75rem;font-weight:600;letter-spacing:.08em;color:var(--teal)}
+.stk-card p{font-size:.86rem;color:var(--muted);margin-top:3px}
+.stk-card .btn{align-self:flex-start;margin-left:4px}
+.cat-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.cat-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.cat-specs div{border-top:3px solid var(--navy);padding-top:18px}
+.cat-specs p{color:var(--muted);font-size:.93rem;margin-top:8px}
+.cat-cta{margin-top:60px;background:var(--navy);color:var(--sky);border-radius:var(--r-lg);padding:44px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cat-cta h2{color:var(--white);font-size:clamp(1.5rem,3vw,2rem)}
+.cat-cta p{margin-top:8px;max-width:560px}
+
+/* ===== Muestra del catálogo en el inicio ===== */
+.cat-teaser{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-teaser figure{display:grid;gap:10px}
+.cat-teaser figcaption{font-size:.85rem;color:var(--muted);text-align:center}
+.pal-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px 0 30px}
+.pal-strip span{width:46px;height:14px;border-radius:999px}
+.cat-teaser-cta{text-align:center}
+
+@media (max-width:960px){
+  .cat-teaser{grid-template-columns:repeat(2,1fr)}
+  .cat-specs{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .cat-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .stk-card{padding:10px 10px 14px;border-radius:var(--r)}
+  .stk-card .btn{align-self:stretch;margin:0}
+  .pals{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-inline:-20px;padding-inline:20px}
+  .pal{flex:0 0 150px;scroll-snap-align:start}
+  .cat-cta{padding:32px 24px}
+}

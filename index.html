@@ -37,6 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalogo.css">
 </head>
 <body>
 
@@ -49,6 +50,7 @@
     <nav class="nav__links" id="menu">
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#servicios">Servicios</a>
+      <a href="catalogo.html">Catálogo</a>
       <a href="#planes">Planes</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
@@ -227,6 +229,25 @@
     </div>
   </section>
 
+  <!-- CATÁLOGO (muestra; el completo está en catalogo.html) -->
+  <section class="section section--tint" id="catalogo">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Catálogo</p>
+        <h2>Diseños listos, con tus colores</h2>
+        <p class="sec-sub"><span data-cuenta="disenos">27</span> diseños para Wi-Fi, reseñas, menú, redes y más, en 4 formas y <span data-cuenta="paletas">12</span> paletas pensadas para cada tipo de negocio.</p>
+      </header>
+      <div class="cat-teaser">
+        <figure><div data-sticker="WF-01" data-paleta="cafe"></div><figcaption>Wi-Fi · paleta Café</figcaption></figure>
+        <figure><div data-sticker="RS-02" data-paleta="terracota"></div><figcaption>Reseñas · paleta Terracota</figcaption></figure>
+        <figure><div data-sticker="MN-01" data-paleta="bosque"></div><figcaption>Menú · paleta Bosque</figcaption></figure>
+        <figure><div data-sticker="NG-02" data-paleta="lavanda"></div><figcaption>Mini web · paleta Lavanda</figcaption></figure>
+      </div>
+      <div class="pal-strip" data-paletas aria-hidden="true"></div>
+      <p class="cat-teaser-cta"><a class="btn btn--dark" href="catalogo.html">Ver el catálogo completo</a></p>
+    </div>
+  </section>
+
   <!-- PLANES -->
   <section class="section section--navy" id="planes">
     <div class="wrap">
@@ -401,6 +422,7 @@
 
 
 <script src="js/config.js"></script>
+<script src="js/catalogo.js"></script>
 <script src="js/main.js"></script>
 <script src="js/asistente.js"></script>
 </body>
