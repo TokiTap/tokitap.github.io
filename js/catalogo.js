@@ -182,6 +182,8 @@
   document.getElementById("f-forma").innerHTML = boton("forma", "todas", "Todas") +
     Object.keys(FORMAS).map(function (k) { return boton("forma", k, FORMAS[k].nombre); }).join("");
 
+  var dlg = document.getElementById("stk-dlg"), vista = [];
+  var mensaje = function (d, p) { return "Hola, vengo del catálogo de Toki. Me interesa el sticker " + d.code + " (" + d.nombre + ") en la paleta " + p.nombre + "."; };
   var estilo = function (d) { return d.estilo === "minimal" ? "Minimal" : d.fondo.indexOf("contorno") === 0 ? "Contorno" : "Sólido"; };
 
   function pintar() {
@@ -189,9 +191,10 @@
     var lista = DISENOS.filter(function (d) {
       return (estado.uso === "todos" || d.uso === estado.uso) && (estado.forma === "todas" || d.forma === estado.forma);
     });
-    grid.innerHTML = lista.map(function (d) {
-      var msg = "Hola, vengo del catálogo de Toki. Me interesa el sticker " + d.code + " (" + d.nombre + ") en la paleta " + p.nombre + ".";
-      return '<article class="stk-card">' + caja(d, p) +
+    vista = lista;
+    grid.innerHTML = lista.map(function (d, i) {
+      var msg = mensaje(d, p);
+      return '<article class="stk-card"><button type="button" class="stk-zoom" data-i="' + i + '" aria-label="Ver en grande: ' + d.nombre + '">' + caja(d, p) + "</button>" +
         '<div class="stk-card__info"><h3>' + d.nombre + ' <span class="stk-code">' + d.code + "</span></h3>" +
         "<p>" + FORMAS[d.forma].nombre + " " + FORMAS[d.forma].medida + " · " + estilo(d) + "</p><p>" + d.lugar + "</p></div>" +
         '<a class="btn btn--sm btn--dark" href="' + waLink(msg) + '"' + (hasWa ? ' target="_blank" rel="noopener"' : "") + ">Lo quiero</a></article>";
@@ -213,6 +216,25 @@
     estado[b.dataset.g] = b.dataset.v;
     pintar();
   });
+
+  // Vista ampliada al tocar un sticker
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest(".stk-zoom");
+    if (!b || !dlg || !dlg.showModal) return;
+    var d = vista[+b.dataset.i], p = paleta(estado.paleta), f = FORMAS[d.forma];
+    dlg.querySelector(".dlg__stk").innerHTML = caja(d, p);
+    dlg.querySelector(".dlg__t").innerHTML = d.nombre + ' <span class="stk-code">' + d.code + "</span>";
+    dlg.querySelector(".dlg__p").textContent = f.nombre + " " + f.medida + " · " + estilo(d) + " · paleta " + p.nombre;
+    dlg.querySelector(".dlg__l").textContent = d.lugar;
+    var a = dlg.querySelector(".dlg__wa");
+    a.href = waLink(mensaje(d, p));
+    if (hasWa) { a.target = "_blank"; a.rel = "noopener"; }
+    dlg.showModal();
+  });
+  if (dlg) {
+    dlg.querySelector(".dlg__x").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  }
 
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
