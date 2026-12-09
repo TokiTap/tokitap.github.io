@@ -4,7 +4,7 @@
      Cada paleta tiene 4 tonos: oscuro, medio, claro y fondo.
      (El blanco es común a todas.) El tono "medio" debe llevar texto
      blanco legible: contraste de 4.5:1 o más.
-   - DISENOS: los 27 diseños del catálogo, por uso.
+   - DISENOS: los 27 diseños del catálogo, por uso, y su versión con QR (código + "Q").
    Se usa en catalogo.html (catálogo completo) y en index.html
    (muestra: cualquier elemento con data-sticker y data-paleta).
    ============================================================ */
@@ -75,6 +75,17 @@
     D("MK-03", "marca", "Marca cápsula", "capsula", "claro", null, "toki", 48, "Toca y descubre", "Laptops, celulares y regalos", { logo: true })
   ];
 
+  // Versión con QR: duplica cada diseño con un recuadro para código QR (para celulares sin NFC); la etiqueta NFC se mantiene.
+  var BASE = DISENOS.length;
+  DISENOS = DISENOS.concat(DISENOS.map(function (d) {
+    var o = {};
+    for (var k in d) o[k] = d[k];
+    o.code = d.code + "Q"; o.nombre = d.nombre + " con QR"; o.qr = true;
+    if (o.cta === C) o.cta = "Acerca tu celular o escanea";
+    return o;
+  }));
+  var TECNOS = { todas: "Todas", nfc: "Solo NFC", qr: "NFC + QR" };
+
   var ICONOS = {
     wifi: '<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor"/>',
     menu: '<path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 3v18"/><path d="M17 3c-2.2 2.2-2.2 7.5 0 9.5V21"/>',
@@ -116,6 +127,36 @@
       '"/><circle cx="32" cy="32" r="20" fill="none" stroke="' + fg + '" stroke-width="4"/><circle cx="32" cy="32" r="30" fill="none" stroke="' + ac + '" stroke-width="3"/></svg>';
   }
 
+  // Código QR de muestra (21 × 21 módulos): ahí va el QR real de cada negocio.
+  var QR = (function () {
+    var n = 21, r = "", x, y, seed = 7;
+    var fin = function (x, y) {
+      var e = [[0, 0], [14, 0], [0, 14]];
+      for (var i = 0; i < 3; i++) {
+        var dx = x - e[i][0], dy = y - e[i][1];
+        if (dx >= -1 && dx <= 7 && dy >= -1 && dy <= 7) {
+          if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return 0;
+          return (dx === 0 || dy === 0 || dx === 6 || dy === 6 || (dx > 1 && dx < 5 && dy > 1 && dy < 5)) ? 1 : 0;
+        }
+      }
+      return -1;
+    };
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+      var f = fin(x, y);
+      seed = (seed * 9301 + 49297) % 233280;
+      if (f === 1 || (f === -1 && seed / 233280 < .48)) r += "M" + x + " " + y + "h1v1h-1z";
+    }
+    return r;
+  })();
+
+  function cuadroQR(c, R) {
+    var b = Math.round(R * .34);
+    return '<div style="position:absolute;inset:0;background:#FFFFFF;border-radius:' + u(R * .1) + ";padding:" + u(R * .08) +
+      ';box-shadow:0 0 0 ' + u(2) + ' rgba(0,0,0,.08)"><svg aria-hidden="true" viewBox="0 0 21 21" shape-rendering="crispEdges" style="width:100%;height:100%"><path fill="#16181D" d="' + QR + '"/></svg></div>' +
+      '<div style="position:absolute;right:' + u(-b * .45) + ";top:" + u(-b * .45) + ";width:" + u(b) + ";height:" + u(b) + ";border-radius:50%;background:" + c.bg +
+      ";padding:" + u(b * .08) + ';box-sizing:border-box;box-shadow:0 0 0 ' + u(2) + ' rgba(0,0,0,.08)">' + simbolo(c.fg, c.ac) + "</div>";
+  }
+
   // Devuelve el HTML de un sticker. Va dentro de un contenedor .stk-box (define --u).
   function sticker(d, p) {
     var f = FORMAS[d.forma], c = colores(d.fondo, p), min = d.estilo === "minimal";
@@ -126,7 +167,7 @@
     var titulo = '<div class="stk__t" style="font-size:' + u(d.ts) + (d.logo ? ";letter-spacing:-.04em;font-weight:700" : "") + '">' + d.titulo + "</div>";
     var cta = '<div class="stk__c" style="font-size:' + u(17) + '">' + d.cta + "</div>";
     var sub = min || !d.sub ? "" : '<div class="stk__s" style="font-size:' + u(13) + ";opacity:" + c.sub + '">' + d.sub + "</div>";
-    var R = f.R, rd = '<div class="stk__r" style="left:' + u(f.cx - R / 2) + ";top:" + u(f.cy - R / 2) + ";width:" + u(R) + ";height:" + u(R) + '">' + simbolo(c.fg, c.ac) + "</div>";
+    var R = f.R, rd = '<div class="stk__r" style="left:' + u(f.cx - R / 2) + ";top:" + u(f.cy - R / 2) + ";width:" + u(R) + ";height:" + u(R) + '">' + (d.qr ? cuadroQR(c, R) : simbolo(c.fg, c.ac)) + "</div>";
     if (d.forma === "capsula") {
       var izq = f.cx + R / 2 + 14;
       return '<div class="stk" style="' + base + '">' + rd + '<div class="stk__txt" style="left:' + u(izq) + ";right:" + u(18) + ";gap:" + u(5) + '">' + ic + titulo +
@@ -152,7 +193,7 @@
     }).join("");
   });
   document.querySelectorAll("[data-cuenta]").forEach(function (el) {
-    el.textContent = { disenos: DISENOS.length, paletas: PALETAS.length, usos: USOS.length }[el.dataset.cuenta];
+    el.textContent = { disenos: BASE, paletas: PALETAS.length, usos: USOS.length }[el.dataset.cuenta];
   });
 
   // ---------- Catálogo completo (catalogo.html) ----------
@@ -167,7 +208,8 @@
   var estado = {
     paleta: paleta(q.get("paleta")).id,
     uso: USOS.some(function (x) { return x.id === q.get("uso"); }) ? q.get("uso") : "todos",
-    forma: FORMAS[q.get("forma")] ? q.get("forma") : "todas"
+    forma: FORMAS[q.get("forma")] ? q.get("forma") : "todas",
+    tecno: TECNOS[q.get("tecno")] ? q.get("tecno") : "todas"
   };
 
   function boton(grupo, valor, contenido, extra) {
@@ -182,14 +224,17 @@
   document.getElementById("f-forma").innerHTML = boton("forma", "todas", "Todas") +
     Object.keys(FORMAS).map(function (k) { return boton("forma", k, FORMAS[k].nombre); }).join("");
 
+  document.getElementById("f-tecno").innerHTML = Object.keys(TECNOS).map(function (k) { return boton("tecno", k, TECNOS[k]); }).join("");
+
   var dlg = document.getElementById("stk-dlg"), vista = [];
   var mensaje = function (d, p) { return "Hola, vengo del catálogo de Toki. Me interesa el sticker " + d.code + " (" + d.nombre + ") en la paleta " + p.nombre + "."; };
-  var estilo = function (d) { return d.estilo === "minimal" ? "Minimal" : d.fondo.indexOf("contorno") === 0 ? "Contorno" : "Sólido"; };
+  var estilo = function (d) { return (d.estilo === "minimal" ? "Minimal" : d.fondo.indexOf("contorno") === 0 ? "Contorno" : "Sólido") + (d.qr ? " · NFC + QR" : ""); };
 
   function pintar() {
     var p = paleta(estado.paleta);
     var lista = DISENOS.filter(function (d) {
-      return (estado.uso === "todos" || d.uso === estado.uso) && (estado.forma === "todas" || d.forma === estado.forma);
+      return (estado.uso === "todos" || d.uso === estado.uso) && (estado.forma === "todas" || d.forma === estado.forma) &&
+        (estado.tecno === "todas" || (estado.tecno === "qr") === !!d.qr);
     });
     vista = lista;
     grid.innerHTML = lista.map(function (d, i) {
@@ -206,6 +251,7 @@
       if (estado.paleta !== "toki") s.set("paleta", estado.paleta);
       if (estado.uso !== "todos") s.set("uso", estado.uso);
       if (estado.forma !== "todas") s.set("forma", estado.forma);
+      if (estado.tecno !== "todas") s.set("tecno", estado.tecno);
       history.replaceState(null, "", location.pathname + (s.toString() ? "?" + s : ""));
     }
   }
