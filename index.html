@@ -38,6 +38,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261205b">
   <link rel="stylesheet" href="css/catalogo.css?v=20261205b">
+  <link rel="stylesheet" href="css/tema.css?v=20261209">
+  <script src="js/tema.js?v=20261209"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2d631c42d392443cb3886648129e1bdc"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -45,7 +47,7 @@
 <header class="nav">
   <div class="wrap nav__in">
     <a href="#inicio" class="brand" aria-label="Toki, inicio">
-      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <img src="assets/logo.svg" data-logo-noche="assets/logo-light.svg" alt="" width="34" height="34">
       <span>toki</span>
     </a>
     <nav class="nav__links" id="menu">
@@ -56,6 +58,7 @@
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <div data-tema-sel></div>
     <a class="btn btn--sm btn--dark js-wa" href="#contacto">Escríbenos</a>
     <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
@@ -376,7 +379,7 @@
         </div>
       </div>
       <div class="soon" id="soon" hidden>
-        <img src="assets/logo.svg" alt="" width="64" height="64">
+        <img src="assets/logo.svg" data-logo-noche="assets/logo-light.svg" alt="" width="64" height="64">
         <h3>Muy pronto abrimos nuestros canales</h3>
         <p>Estamos preparando nuestro WhatsApp y nuestras redes. Vuelve en unos días para activar tu negocio con Toki.</p>
       </div>
