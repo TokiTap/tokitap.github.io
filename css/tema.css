@@ -1,0 +1,66 @@
+/* ===== Modo noche de Toki (ver js/tema.js) =====
+   La noche usa el propio azul marino de Toki, más profundo, con texto beige y cielo.
+   Los stickers, el celular de la portada y las bandas marino se quedan como son: son la marca. */
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--beige:#111A24;--white-s:#18242F;--white-s2:#1F2D3B;--ink:#E7EEF4;--muted:#A3B3C2;--teal-t:#8FB6C7;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+:root[data-theme=dark] body{background:var(--beige)}
+:root[data-theme=dark] :is(h1,h2,h3){color:#F5EFEB}
+:root[data-theme=dark] h1 span,:root[data-theme=dark] .eyebrow,:root[data-theme=dark] .stk-code,:root[data-theme=dark] .cat-tools h2{color:var(--teal-t)}
+:root[data-theme=dark] .nav{background:rgba(17,26,36,.85);border-bottom-color:rgba(200,217,230,.1)}
+:root[data-theme=dark] .brand:not(.brand--light){color:#F5EFEB}
+:root[data-theme=dark] .nav__links a:hover{color:#F5EFEB}
+:root[data-theme=dark] .nav__toggle span{background:var(--sky)}
+@media (max-width:760px){:root[data-theme=dark] .nav__links{background:var(--beige);border-bottom-color:rgba(200,217,230,.1)}:root[data-theme=dark] .nav__links a{border-bottom-color:rgba(200,217,230,.08)}}
+:root[data-theme=dark] .btn--dark{background:var(--sky);color:var(--navy)}
+:root[data-theme=dark] .btn--dark:hover{background:var(--white);color:var(--navy)}
+:root[data-theme=dark] .btn--ghost{border-color:var(--sky);color:var(--sky)}
+:root[data-theme=dark] .btn--ghost:hover{background:var(--sky);color:var(--navy)}
+:root[data-theme=dark] .ticks{color:var(--sky)}
+:root[data-theme=dark] .section--tint,:root[data-theme=dark] .step,:root[data-theme=dark] .form,:root[data-theme=dark] .soon,:root[data-theme=dark] .stk-card,:root[data-theme=dark] .dlg,:root[data-theme=dark] .legal .card{background:var(--white-s)}
+:root[data-theme=dark] .section--tint .card,:root[data-theme=dark] .section--tint .faq details{background:var(--beige)}
+:root[data-theme=dark] .card{background:var(--white-s)}
+:root[data-theme=dark] .step__n{background:var(--teal)}
+:root[data-theme=dark] .card__icon,:root[data-theme=dark] .socials a{background:#24384C}
+:root[data-theme=dark] .card li{color:var(--sky);border-top-color:rgba(200,217,230,.12)}
+:root[data-theme=dark] .chips li,:root[data-theme=dark] .pal,:root[data-theme=dark] .fchip,:root[data-theme=dark] .tk-chip{background:var(--white-s);border-color:rgba(200,217,230,.16);color:var(--sky)}
+:root[data-theme=dark] .pal[aria-pressed="true"]{border-color:var(--sky)}
+:root[data-theme=dark] .pal__dots i{border-color:var(--white-s)}
+:root[data-theme=dark] .fchip[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--navy)}
+:root[data-theme=dark] .why>div,:root[data-theme=dark] .cat-specs div{border-top-color:var(--teal)}
+:root[data-theme=dark] .faq details{background:var(--white-s)}
+:root[data-theme=dark] .faq summary{color:#F5EFEB}
+:root[data-theme=dark] .faq summary::after{color:var(--teal-t)}
+:root[data-theme=dark] .contact-list li{border-bottom-color:rgba(200,217,230,.12)}
+:root[data-theme=dark] .contact-list a,:root[data-theme=dark] .contact-list b,:root[data-theme=dark] .cat-count b,:root[data-theme=dark] .faq-more a{color:var(--sky)}
+:root[data-theme=dark] .contact-list a:hover{color:#F5EFEB}
+:root[data-theme=dark] .form label{color:var(--sky)}
+:root[data-theme=dark] .form input,:root[data-theme=dark] .form select,:root[data-theme=dark] .form textarea,:root[data-theme=dark] .tk-in{border-color:rgba(200,217,230,.25);background:var(--beige)}
+:root[data-theme=dark] .form input:focus,:root[data-theme=dark] .form select:focus,:root[data-theme=dark] .form textarea:focus,:root[data-theme=dark] .tk-in:focus{border-color:var(--teal-t)}
+:root[data-theme=dark] .legal a{color:var(--teal-t)}
+:root[data-theme=dark] .tk-hint{background:var(--white-s);color:var(--sky)}
+:root[data-theme=dark] .tk-panel{background:var(--beige)}
+:root[data-theme=dark] .tk-bot{background:var(--white-s2);color:var(--ink)}
+:root[data-theme=dark] .tk-form{background:var(--white-s);border-top-color:rgba(200,217,230,.1)}
+:root[data-theme=dark] .section--navy,:root[data-theme=dark] .footer,:root[data-theme=dark] .cat-cta{background:#1B2A3A}
+
+/* Selector Claro · Noche · Auto */
+.tema-sel{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(47,65,86,.08);flex:0 0 auto}
+.tema-sel button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:30px;height:30px;border-radius:999px;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.tema-sel button:hover{color:var(--navy)}
+.tema-sel button[aria-checked=true]{background:var(--white);color:var(--navy);box-shadow:0 1px 3px rgba(31,44,59,.18)}
+.tema-sel button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tema-sel svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .tema-sel{background:rgba(200,217,230,.1)}
+:root[data-theme=dark] .tema-sel button:hover{color:#F5EFEB}
+:root[data-theme=dark] .tema-sel button[aria-checked=true]{background:var(--sky);color:var(--navy)}
+@media (max-width:760px){.nav__in .tema-sel{margin-left:auto}.nav__in .nav__toggle{margin-left:0}}
+
+/* Cambio de tema: el nuevo color "pinta" la pantalla de arriba hacia abajo (misma animación que Citto). */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:pintar .75s cubic-bezier(.65,0,.35,1) both}
+@keyframes pintar{
+  from{clip-path:polygon(0% 0%,100% 0%,100.00% -4.93%,97.92% -6.07%,95.83% -6.77%,93.75% -6.81%,91.67% -6.38%,89.58% -5.87%,87.50% -5.59%,85.42% -5.55%,83.33% -5.46%,81.25% -5.02%,79.17% -4.20%,77.08% -3.30%,75.00% -2.79%,72.92% -2.98%,70.83% -3.80%,68.75% -4.84%,66.67% -5.64%,64.58% -5.95%,62.50% -5.91%,60.42% -5.87%,58.33% -6.06%,56.25% -6.41%,54.17% -6.59%,52.08% -6.25%,50.00% -5.34%,47.92% -4.17%,45.83% -3.26%,43.75% -2.98%,41.67% -3.33%,39.58% -3.98%,37.50% -4.50%,35.42% -4.72%,33.33% -4.78%,31.25% -5.01%,29.17% -5.59%,27.08% -6.41%,25.00% -7.06%,22.92% -7.11%,20.83% -6.47%,18.75% -5.40%,16.67% -4.39%,14.58% -3.85%,12.50% -3.80%,10.42% -3.98%,8.33% -4.04%,6.25% -3.86%,4.17% -3.65%,2.08% -3.78%,0.00% -4.46%)}
+  to{clip-path:polygon(0% 0%,100% 0%,100.00% 106.07%,97.92% 104.93%,95.83% 104.23%,93.75% 104.19%,91.67% 104.62%,89.58% 105.13%,87.50% 105.41%,85.42% 105.45%,83.33% 105.54%,81.25% 105.98%,79.17% 106.80%,77.08% 107.70%,75.00% 108.21%,72.92% 108.02%,70.83% 107.20%,68.75% 106.16%,66.67% 105.36%,64.58% 105.05%,62.50% 105.09%,60.42% 105.13%,58.33% 104.94%,56.25% 104.59%,54.17% 104.41%,52.08% 104.75%,50.00% 105.66%,47.92% 106.83%,45.83% 107.74%,43.75% 108.02%,41.67% 107.67%,39.58% 107.02%,37.50% 106.50%,35.42% 106.28%,33.33% 106.22%,31.25% 105.99%,29.17% 105.41%,27.08% 104.59%,25.00% 103.94%,22.92% 103.89%,20.83% 104.53%,18.75% 105.60%,16.67% 106.61%,14.58% 107.15%,12.50% 107.20%,10.42% 107.02%,8.33% 106.96%,6.25% 107.14%,4.17% 107.35%,2.08% 107.22%,0.00% 106.54%)}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
