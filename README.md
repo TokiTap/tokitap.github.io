@@ -31,7 +31,7 @@ favicon.svg       Ícono de la pestaña
 ## Cómo subirlo
 
 - **Netlify (gratis, lo más rápido):** entra a app.netlify.com/drop y arrastra la carpeta completa.
-- **GitHub Pages (gratis):** sube la carpeta a un repositorio y activa Pages en Settings → Pages.
+- **GitHub Pages (actual):** publicado desde este repo en https://toki.oscore.com.mx (archivo `CNAME`; DNS en Cloudflare: `toki` CNAME → `tokitap.github.io`, sin proxy).
 - **Hosting con cPanel (Hostinger, etc.):** sube el contenido de la carpeta a `public_html`.
 
 Después conecta su dominio desde el panel del hosting.

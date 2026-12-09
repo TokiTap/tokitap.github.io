@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tokitap.github.io/sitemap.xml
+Sitemap: https://toki.oscore.com.mx/sitemap.xml
