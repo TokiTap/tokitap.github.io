@@ -28,8 +28,8 @@
       c: ["Precios", "Convertir lo que ya tengo", "Agendar visita"]
     },
     precios: {
-      t: ["Plan Esencial: $200 MXN. Incluye 8 stickers NFC de 7 cm con tu marca, programación e instalación. Cada sticker adicional cuesta $35.",
-          "La Mini web y el Menú digital se cotizan según la información que lleven. Te los cotiza alguien del equipo por WhatsApp."],
+      t: ["Plan Esencial: $490, IVA incluido. Incluye 8 stickers NFC de 7 cm con tu marca, programados al enlace que quieras (reseñas de Google, Wi-Fi, redes, tu página web o tu menú digital), con instalación y seguimiento. Cada sticker extra o individual cuesta $79, IVA incluido.",
+          "Menú de solo vista: $2,500 pago único.\nMenú interactivo: $3,500 de arranque más $149 al mes.\nMini web: $4,990 de arranque más $199 al mes por hosting y cambios.\nTodos los precios incluyen IVA."],
       c: ["Agendar visita", "Cotizar Mini web o Menú", "Cómo funciona"]
     },
     como: {
@@ -60,7 +60,7 @@
       c: ["Agendar visita", "Hablar con alguien"]
     },
     cotizar: {
-      t: ["La Mini web y el Menú digital dependen de cuánta información lleven. Escríbenos por WhatsApp y te mandamos tu cotización."],
+      t: ["Menú de solo vista: $2,500 pago único. Menú interactivo: $3,500 de arranque más $149 al mes. Mini web: $4,990 de arranque más $199 al mes. Todo con IVA incluido. Escríbenos por WhatsApp y te ayudamos a elegir."],
       wa: "Hola, Toki Tap. Me gustaría cotizar la Mini web o el Menú digital para mi negocio.",
       c: ["Agendar visita", "Menú principal"]
     },
