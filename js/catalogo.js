@@ -4,7 +4,7 @@
      Cada paleta tiene 4 tonos: oscuro, medio, claro y fondo.
      (El blanco es común a todas.) El tono "medio" debe llevar texto
      blanco legible: contraste de 4.5:1 o más.
-   - DISENOS: los 27 diseños del catálogo, por uso, y su versión con QR (código + "Q").
+   - DISENOS: los 30 diseños del catálogo, por uso, y su versión con QR (código + "Q").
    Se usa en catalogo.html (catálogo completo) y en index.html
    (muestra: cualquier elemento con data-sticker y data-paleta).
    ============================================================ */
@@ -26,7 +26,7 @@
 
   var USOS = [
     { id: "wifi", nombre: "Wi-Fi" }, { id: "resenas", nombre: "Reseñas de Google" }, { id: "menu", nombre: "Menú digital" },
-    { id: "redes", nombre: "Redes sociales" }, { id: "whatsapp", nombre: "WhatsApp y pedidos" }, { id: "negocio", nombre: "Conoce el negocio" },
+    { id: "redes", nombre: "Redes sociales" }, { id: "whatsapp", nombre: "WhatsApp y pedidos" }, { id: "citas", nombre: "Citas con Citto" }, { id: "negocio", nombre: "Conoce el negocio" },
     { id: "ubicacion", nombre: "Ubicación" }, { id: "promos", nombre: "Promociones" }, { id: "marca", nombre: "Marca Toki" }
   ];
 
@@ -61,6 +61,9 @@
     D("WA-01", "whatsapp", "Escríbenos", "cuadrado", "claro", "chat", "Escríbenos", 30, "y abre el chat por WhatsApp", "Mostrador y recepción"),
     D("WA-02", "whatsapp", "Pedidos", "circulo", "oscuro", "chat", "Haz tu<br>pedido", 23, "y pide por WhatsApp", "Empaques y para llevar", { is: 28 }),
     D("WA-03", "whatsapp", "Citas", "arco", "contorno", "chat", "Agenda<br>tu cita", 24, "por WhatsApp", "Consultorios, estéticas y despachos", { is: 28 }),
+    D("CT-01", "citas", "Citas Citto", "circulo", "oscuro", "cal", "Agenda tu cita", 26, "y reserva con Citto", "Recepción y mostrador", { is: 32 }),
+    D("CT-02", "citas", "Citas arco", "arco", "claro", "cal", "Agenda<br>tu cita", 24, "y reserva con Citto", "Consultorios, barberías y talleres", { is: 28 }),
+    D("CT-03", "citas", "Citas cápsula", "capsula", "contorno", null, "Agenda<br>tu cita", 26, "y reserva con Citto", "Puerta, mostrador y tarjetas"),
     D("NG-01", "negocio", "Mini web", "circulo", "blanco", "card", "Conócenos", 32, "horarios, servicios y contacto", "Recepción y escaparate"),
     D("NG-02", "negocio", "Tarjeta digital", "capsula", "medio", "card", "Tarjeta digital", 24, "y guarda el contacto", "Escritorio, laptop y credenciales", { is: 26 }),
     D("NG-03", "negocio", "Mini web minimal", "cuadrado", "oscuro", null, "Todo sobre<br>nosotros", 25, null, "Puerta, vitrina o mostrador", { estilo: "minimal" }),
@@ -93,7 +96,8 @@
     chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
     card: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.8-1.4 5.2-1.4 6 0"/><path d="M14.5 10h4M14.5 13.5h3"/>',
     pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
-    tag: '<path d="M3 12.5V4h8.5l9.5 9.5-8.5 8.5z"/><circle cx="7.5" cy="8" r="1.5"/>'
+    tag: '<path d="M3 12.5V4h8.5l9.5 9.5-8.5 8.5z"/><circle cx="7.5" cy="8" r="1.5"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M9 16l2 2 4-4"/>'
   };
   var ESTRELLA = '<polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>';
 
