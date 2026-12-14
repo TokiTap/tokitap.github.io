@@ -136,6 +136,11 @@ h1 span{color:var(--teal)}
 .plan ul{flex:1;margin-bottom:28px}
 .plan li{padding:9px 0 9px 26px;border-top:1px solid rgba(200,217,230,.18);font-size:.92rem;position:relative;color:var(--white)}
 .plan li::before{content:"";position:absolute;left:0;top:15px;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--sky)}
+.plan--alianzas{grid-column:1/-1;border-style:dashed}
+.plan--alianzas ul{margin-bottom:24px}
+.plan--alianzas .btn{align-self:flex-start}
+.footer__familia{flex-basis:100%;opacity:.85}
+.footer__familia a{text-decoration:underline}
 
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .why>div{padding:28px 4px;border-top:3px solid var(--navy)}
