@@ -15,7 +15,7 @@ Abre `js/config.js` y reemplaza todo lo que diga **PENDIENTE**:
 
 Mientras un dato diga PENDIENTE, el sitio lo oculta solo: sin WhatsApp no se muestra el botón flotante, sin redes no salen los íconos y, si no hay ni WhatsApp ni correo, el formulario se cambia por un aviso de "Muy pronto". En cuanto llenen el dato, aparece sin tocar nada más.
 
-Los precios están en `index.html`, en la sección `<!-- PLANES -->`. Mini web y Menú digital dicen "Cotiza" hasta que definan su precio.
+Los precios están en `index.html`, en la sección `<!-- PLANES -->`. Los textos de precios del asistente de chat están en `js/asistente.js` (respuestas `precios` y `cotizar`).
 
 ## Estructura
 
