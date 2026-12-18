@@ -140,6 +140,12 @@ h1 span{color:var(--teal)}
 .plan--alianzas ul{margin-bottom:24px}
 .plan--alianzas .plan__plus{margin:10px 0 18px}
 .plan--alianzas .btn{align-self:flex-start}
+.plan--mini{grid-column:1/-1;flex-direction:row;align-items:center;gap:32px;padding:26px 30px}
+.plan--mini__head{flex:0 0 auto}
+.plan--mini .plan__price{margin:8px 0 0;font-size:2.4rem}
+.plan--mini ul{flex:1;margin-bottom:0}
+.plan--mini li:first-child{border-top:0}
+.plan--mini .btn{flex:0 0 auto}
 .footer__familia{flex-basis:100%;opacity:.85}
 .footer__familia a{text-decoration:underline}
 
@@ -189,6 +195,8 @@ h1 span{color:var(--teal)}
   .cards,.plans,.steps{grid-template-columns:1fr}
   .why{grid-template-columns:1fr 1fr}
   .plans{max-width:440px;margin-inline:auto}
+  .plan--mini{flex-direction:column;align-items:stretch;gap:18px;padding:30px}
+  .plan--mini li:first-child{border-top:1px solid rgba(200,217,230,.18)}
 }
 @media (max-width:760px){
   .nav__links{position:fixed;inset:70px 0 auto 0;flex-direction:column;gap:0;background:var(--beige);padding:10px 20px 24px;border-bottom:1px solid rgba(47,65,86,.1);transform:translateY(-130%);transition:transform .3s;margin:0}
