@@ -29,7 +29,7 @@
     },
     precios: {
       t: ["Plan Esencial: $490, IVA incluido. Incluye 8 stickers NFC de 7 cm con tu marca, programados al enlace que quieras (reseñas de Google, Wi-Fi, redes, tu página web o tu menú digital), con instalación y seguimiento. Cada sticker extra o individual cuesta $79, IVA incluido.",
-          "Menú Express: $690 pago único, con 12 meses en línea (renovación anual de $249).\nMenú de solo vista: $1,250 pago único.\nMenú interactivo: $1,750 de arranque más $149 al mes.\nMini web Express: $990 pago único, con 12 meses en línea (renovación anual de $349).\nMini web: $2,495 de arranque más $199 al mes por hosting y cambios.\nConectar tu propio dominio: $299 pago único.\nTodos los precios incluyen IVA."],
+          "Menú Express: $690 pago único, con 12 meses en línea (renovación anual de $249).\nMenú de solo vista: $1,250 pago único, con 12 meses en línea (renovación anual de $299).\nMenú interactivo: $1,750 de arranque más $149 al mes.\nMini web Express: $990 pago único, con 12 meses en línea (renovación anual de $349).\nMini web: $2,495 de arranque más $199 al mes por hosting y cambios.\nConectar tu propio dominio: $299 pago único.\nTodos los precios incluyen IVA."],
       c: ["Agendar visita", "Cotizar Mini web o Menú", "Cómo funciona"]
     },
     como: {
@@ -60,7 +60,7 @@
       c: ["Agendar visita", "Hablar con alguien"]
     },
     cotizar: {
-      t: ["Menú Express: $690 pago único con 12 meses en línea. Menú de solo vista: $1,250 pago único. Menú interactivo: $1,750 de arranque más $149 al mes. Mini web Express: $990 pago único con 12 meses en línea. Mini web: $2,495 de arranque más $199 al mes. Todo con IVA incluido. Escríbenos por WhatsApp y te ayudamos a elegir."],
+      t: ["Menú Express: $690 pago único con 12 meses en línea. Menú de solo vista: $1,250 pago único con 12 meses en línea. Menú interactivo: $1,750 de arranque más $149 al mes. Mini web Express: $990 pago único con 12 meses en línea. Mini web: $2,495 de arranque más $199 al mes. Todo con IVA incluido. Escríbenos por WhatsApp y te ayudamos a elegir."],
       wa: "Hola, Toki Tap. Me gustaría cotizar la Mini web o el Menú digital para mi negocio.",
       c: ["Agendar visita", "Menú principal"]
     },
