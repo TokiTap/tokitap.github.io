@@ -56,9 +56,9 @@ html.sin-vt .dlg[open]{animation:tk-dlg-in .3s var(--ease-premium)}
   .stk-card:hover::after{opacity:1}
   /* tarjetas de planes y servicios: la propiedad scale/translate no choca con la animación de aparición */
   .plan,.card,.step{transition:opacity .7s ease,transform .7s ease,translate .45s var(--ease-premium),scale .45s var(--ease-premium),background-color .3s,border-color .3s}
-  .plan:hover{translate:0 -6px;scale:1.015;border-color:rgba(200,217,230,.5)}
+  .plan:hover{translate:0 -6px;border-color:rgba(200,217,230,.5)}
   .plan--featured:hover{border-color:var(--teal)}
-  .card:hover{transform:none;translate:0 -6px;scale:1.01}
+  .card:hover{transform:none;translate:0 -6px}
   .step:hover{translate:0 -4px}
   /* stickers decorativos */
   .mini-stickers .sticker,.sticker--hero{transition:scale .5s var(--ease-premium)}
