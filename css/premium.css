@@ -105,6 +105,3 @@ html.sin-vt .dlg[open]{animation:tk-dlg-in .3s var(--ease-premium)}
 /* ---------- Cambio de tema: la "pintura" cubre toda la pantalla (sin elementos sueltos) ---------- */
 html.vt-tema .nav,html.vt-tema .nav .brand,html.vt-tema .nav .tema-sel{view-transition-name:none!important}
 
-/* SOLO VISTA PREVIA (se quita antes de publicar): cámara lenta x8 para grabar las animaciones */
-html.lento::view-transition-group(*),html.lento::view-transition-old(*),html.lento::view-transition-new(*){animation-duration:2.8s!important}
-html.lento *{transition-duration:2.4s!important}

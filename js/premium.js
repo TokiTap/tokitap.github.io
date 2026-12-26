@@ -4,8 +4,6 @@
    - Sombra de la cabecera al bajar: un solo cambio de clase, sin trabajo por cada píxel de scroll. */
 (function () {
   var R = document.documentElement;
-  // SOLO VISTA PREVIA (se quita antes de publicar): ?lento pone las animaciones en cámara lenta para grabarlas
-  try { if (/[?&]lento\b/.test(location.search)) sessionStorage.setItem("toki:lento", "1"); if (sessionStorage.getItem("toki:lento")) R.classList.add("lento"); } catch (e) {}
   var menos = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
   window.tokiVT = function (cambio, clase) {
