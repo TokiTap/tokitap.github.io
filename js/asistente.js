@@ -286,8 +286,16 @@
     responder(clave);
   };
 
+  var menosMov = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+  var cierre = null;
   var abrir = function (abierto) {
-    panel.hidden = !abierto;
+    if (cierre) { clearTimeout(cierre); cierre = null; panel.classList.remove("tk-cerrando"); }
+    if (abierto) panel.hidden = false;
+    else if (!panel.hidden) {
+      // se encoge hacia el botón y luego se oculta (al instante si se pidió menos movimiento)
+      if (menosMov && menosMov.matches) panel.hidden = true;
+      else { panel.classList.add("tk-cerrando"); cierre = setTimeout(function () { panel.hidden = true; panel.classList.remove("tk-cerrando"); cierre = null; }, 200); }
+    }
     root.classList.toggle("tk-open", abierto);
     launch.setAttribute("aria-expanded", abierto);
     hint.hidden = true;
@@ -295,9 +303,9 @@
     if (abierto && window.matchMedia("(min-width: 600px)").matches) input.focus({ preventScroll: true });
   };
 
-  launch.addEventListener("click", function () { abrir(panel.hidden); });
+  launch.addEventListener("click", function () { abrir(panel.hidden || !!cierre); });
   root.querySelector(".tk-x").addEventListener("click", function () { abrir(false); launch.focus(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) abrir(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden && !cierre) abrir(false); });
   form.addEventListener("submit", function (e) { e.preventDefault(); usuario(input.value, false); });
 
   // Cualquier enlace con data-asistente abre el asistente

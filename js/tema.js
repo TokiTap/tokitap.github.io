@@ -21,8 +21,12 @@
   function elegir(t) {
     try { localStorage.setItem(K, t); } catch (e) {}
     // Pintura que escurre de arriba hacia abajo (View Transitions). Sin soporte o con movimiento reducido: al instante.
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(function () { aplicar(t); });
-    else aplicar(t);
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      R.classList.add('vt-tema');   // la pintura cubre todo; la barra y el logo no se animan aparte
+      var vt = document.startViewTransition(function () { aplicar(t); });
+      var fin = function () { R.classList.remove('vt-tema'); };
+      vt.finished.then(fin, fin);
+    } else aplicar(t);
   }
   var IC = {
     claro: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',

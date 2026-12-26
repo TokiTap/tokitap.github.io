@@ -243,7 +243,7 @@
     vista = lista;
     grid.innerHTML = lista.map(function (d, i) {
       var msg = mensaje(d, p);
-      return '<article class="stk-card"><button type="button" class="stk-zoom" data-i="' + i + '" aria-label="Ver en grande: ' + d.nombre + '">' + caja(d, p) + "</button>" +
+      return '<article class="stk-card" data-code="' + d.code + '"><button type="button" class="stk-zoom" data-i="' + i + '" aria-label="Ver en grande: ' + d.nombre + '">' + caja(d, p) + "</button>" +
         '<div class="stk-card__info"><h3>' + d.nombre + ' <span class="stk-code">' + d.code + "</span></h3>" +
         "<p>" + FORMAS[d.forma].nombre + " " + FORMAS[d.forma].medida + " · " + estilo(d) + "</p><p>" + d.lugar + "</p></div>" +
         '<a class="btn btn--sm btn--dark" href="' + waLink(msg) + '"' + (hasWa ? ' target="_blank" rel="noopener"' : "") + ">Lo quiero</a></article>";
@@ -260,18 +260,70 @@
     }
   }
 
+  // Elementos compartidos para los filtros: solo las tarjetas que se ven en pantalla (rápido en celular)
+  var VT = window.tokiVT || function (f) { f(); return Promise.resolve(); };
+  var enPantalla = function (el) { var r = el.getBoundingClientRect(); return r.bottom > -40 && r.top < innerHeight + 40; };
+  var nombrar = function (cards) {
+    cards.forEach(function (c) { c.style.viewTransitionName = "stk-" + c.dataset.code; c.style.viewTransitionClass = "stk-card"; });
+  };
+  var limpiar = function () {
+    grid.querySelectorAll(".stk-card").forEach(function (c) { c.style.viewTransitionName = ""; c.style.viewTransitionClass = ""; });
+  };
+
   document.querySelector(".cat-tools").addEventListener("click", function (e) {
     var b = e.target.closest("[data-g]");
-    if (!b) return;
+    if (!b || estado[b.dataset.g] === b.dataset.v) return;
+    var antes = {};
+    var visibles = [].filter.call(grid.querySelectorAll(".stk-card"), enPantalla).slice(0, 24);
+    nombrar(visibles);
+    visibles.forEach(function (c) { antes[c.dataset.code] = 1; });
     estado[b.dataset.g] = b.dataset.v;
-    pintar();
+    VT(function () {
+      pintar();
+      nombrar([].filter.call(grid.querySelectorAll(".stk-card"), function (c) { return antes[c.dataset.code] || enPantalla(c); }).slice(0, 30));
+    }, "vt-catalogo").then(limpiar, limpiar);
   });
 
   // Vista ampliada al tocar un sticker
+  var origen = null;   // la caja del sticker que se abrió, para regresar a ella al cerrar
   grid.addEventListener("click", function (e) {
     var b = e.target.closest(".stk-zoom");
     if (!b || !dlg || !dlg.showModal) return;
-    var d = vista[+b.dataset.i], p = paleta(estado.paleta), f = FORMAS[d.forma];
+    var d = vista[+b.dataset.i];
+    if (!d) return;
+    limpiar();
+    origen = b.querySelector(".stk-box");
+    if (origen) origen.style.viewTransitionName = "stk-zoom";
+    VT(function () {
+      if (origen) origen.style.viewTransitionName = "";
+      llenar(d);
+      dlg.style.viewTransitionName = "stk-dlg";
+      var nueva = dlg.querySelector(".dlg__stk .stk-box");
+      if (nueva) nueva.style.viewTransitionName = "stk-zoom";
+      dlg.showModal();
+    }).then(soltar, soltar);
+  });
+  var soltar = function () {
+    var nueva = dlg.querySelector(".dlg__stk .stk-box");
+    if (nueva) nueva.style.viewTransitionName = "";
+    dlg.style.viewTransitionName = "";
+  };
+  var cerrar = function () {
+    if (!dlg.open) return;
+    var nueva = dlg.querySelector(".dlg__stk .stk-box");
+    var volver = origen && origen.isConnected && enPantalla(origen) ? origen : null;
+    if (nueva && volver) nueva.style.viewTransitionName = "stk-zoom";
+    dlg.style.viewTransitionName = "stk-dlg";
+    VT(function () {
+      if (nueva) nueva.style.viewTransitionName = "";
+      dlg.style.viewTransitionName = "";
+      dlg.close();
+      if (volver) volver.style.viewTransitionName = "stk-zoom";
+    }).then(function () { if (volver) volver.style.viewTransitionName = ""; });
+  };
+
+  function llenar(d) {
+    var p = paleta(estado.paleta), f = FORMAS[d.forma];
     dlg.querySelector(".dlg__stk").innerHTML = caja(d, p);
     dlg.querySelector(".dlg__t").innerHTML = d.nombre + ' <span class="stk-code">' + d.code + "</span>";
     dlg.querySelector(".dlg__p").textContent = f.nombre + " " + f.medida + " · " + estilo(d) + " · paleta " + p.nombre;
@@ -279,11 +331,11 @@
     var a = dlg.querySelector(".dlg__wa");
     a.href = waLink(mensaje(d, p));
     if (hasWa) { a.target = "_blank"; a.rel = "noopener"; }
-    dlg.showModal();
-  });
+  }
   if (dlg) {
-    dlg.querySelector(".dlg__x").addEventListener("click", function () { dlg.close(); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector(".dlg__x").addEventListener("click", cerrar);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) cerrar(); });
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); cerrar(); });   // tecla Esc
   }
 
   var y = document.getElementById("year");

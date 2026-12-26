@@ -1,0 +1,106 @@
+/* ===== Toki · capa premium de movimiento =====
+   Crossfade entre páginas, elementos compartidos (View Transitions), magnificación y desenfoque.
+   Reglas: solo se animan transform, opacity y (en piezas chicas) filter; nada cambia el tamaño del diseño.
+   Navegadores sin View Transitions cargan la página normal. Con "movimiento reducido" todo es instantáneo. */
+:root{--ease-premium:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+
+/* ---------- 1. Crossfade entre páginas (index ↔ catálogo ↔ términos ↔ privacidad) ---------- */
+@view-transition{navigation:auto}
+.nav{view-transition-name:toki-nav}
+.nav .brand:not(.brand--light){view-transition-name:toki-brand}
+.nav .tema-sel{view-transition-name:toki-tema}
+/* la barra y el logo se quedan quietos; el contenido cruza con un leve deslizamiento */
+::view-transition-old(root){animation:tk-salir .22s var(--ease-io) both}
+::view-transition-new(root){animation:tk-entrar .38s var(--ease-premium) .04s both}
+@keyframes tk-salir{to{opacity:0}}
+@keyframes tk-entrar{from{opacity:0;transform:translateY(10px)}}
+::view-transition-group(toki-nav),::view-transition-group(toki-brand),::view-transition-group(toki-tema){animation-duration:.36s;animation-timing-function:var(--ease-premium)}
+
+/* ---------- 2. Elemento compartido: el sticker del catálogo crece hasta la vista ampliada ---------- */
+::view-transition-group(stk-zoom){animation-duration:.42s;animation-timing-function:var(--ease-premium);z-index:3}
+::view-transition-old(stk-zoom),::view-transition-new(stk-zoom){height:100%;object-fit:contain}
+::view-transition-old(stk-zoom){animation:tk-salir .2s linear both}
+::view-transition-new(stk-zoom){animation:none}
+::view-transition-new(stk-dlg){animation:tk-dlg-in .34s var(--ease-premium) both}
+::view-transition-old(stk-dlg){animation:tk-dlg-out .22s var(--ease-io) both}
+@keyframes tk-dlg-in{from{opacity:0;transform:scale(.96)}}
+@keyframes tk-dlg-out{to{opacity:0;transform:scale(.97)}}
+/* filtros del catálogo: cada tarjeta visible se acomoda en su nuevo lugar y cambia de color en crossfade */
+::view-transition-group(*.stk-card){animation-duration:.4s;animation-timing-function:var(--ease-premium)}
+html.vt-catalogo::view-transition-old(root){animation:tk-salir .2s linear both}
+html.vt-catalogo::view-transition-new(root){animation:tk-entrar-suave .3s var(--ease-premium) both}
+@keyframes tk-entrar-suave{from{opacity:0}}
+
+/* ---------- 3. Desenfoque: modales y cabecera ---------- */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .dlg::backdrop{background:rgba(31,44,59,.42);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2)}
+  .nav{background:rgba(245,239,235,.72);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+  :root[data-theme=dark] .nav{background:rgba(17,26,36,.72)}
+}
+/* sombra sutil de la cabecera al bajar (la pone js/premium.js; solo opacidad) */
+.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;background:linear-gradient(rgba(31,44,59,.10),transparent);opacity:0;transition:opacity .3s}
+.nav.nav--abajo::after{opacity:1}
+:root[data-theme=dark] .nav::after{background:linear-gradient(rgba(0,0,0,.35),transparent)}
+html.sin-vt .dlg[open]{animation:tk-dlg-in .3s var(--ease-premium)}
+
+/* ---------- 4. Magnificación ---------- */
+/* toque en celular: respuesta inmediata al presionar */
+.btn:active,.stk-zoom:active,.fchip:active,.pal:active,.tk-chip:active{transform:scale(.97);transition-duration:.08s}
+@media (hover:hover) and (pointer:fine){
+  /* stickers del catálogo y de la muestra del inicio */
+  .stk-box>.stk{transition:transform .45s var(--ease-premium)}
+  .stk-zoom:hover .stk-box>.stk,.cat-teaser figure:hover .stk-box>.stk{transform:scale(1.07)}
+  .stk-card{transition:transform .45s var(--ease-premium)}
+  .stk-card:hover{transform:translateY(-4px)}
+  .stk-card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--shadow);opacity:0;transition:opacity .45s var(--ease-premium);pointer-events:none}
+  .stk-card:hover::after{opacity:1}
+  /* tarjetas de planes y servicios: la propiedad scale/translate no choca con la animación de aparición */
+  .plan,.card,.step{transition:opacity .7s ease,transform .7s ease,translate .45s var(--ease-premium),scale .45s var(--ease-premium),background-color .3s,border-color .3s}
+  .plan:hover{translate:0 -6px;scale:1.015;border-color:rgba(200,217,230,.5)}
+  .plan--featured:hover{border-color:var(--teal)}
+  .card:hover{transform:none;translate:0 -6px;scale:1.01}
+  .step:hover{translate:0 -4px}
+  /* stickers decorativos */
+  .mini-stickers .sticker,.sticker--hero{transition:scale .5s var(--ease-premium)}
+  .mini-stickers .sticker:hover{scale:1.05}
+  /* efecto "dock": la paleta que señalas crece y sus vecinas un poco */
+  .pal-strip span{transition:scale .3s var(--ease-premium);transform-origin:50% 100%}
+  .pal-strip span:hover{scale:1.45}
+  .pal-strip span:hover+span,.pal-strip span:has(+span:hover){scale:1.2}
+  .socials a{transition:background .2s,scale .3s var(--ease-premium)}
+  .socials a:hover{scale:1.16}
+  .socials a:hover+a,.socials a:has(+a:hover){scale:1.06}
+  .cat-teaser figure{cursor:default}
+}
+.stk-card{position:relative}
+
+/* ---------- 5. Aparición con desenfoque (solo títulos, solo en pantallas grandes) ---------- */
+@media (min-width:761px) and (hover:hover){
+  .sec-head.reveal{filter:blur(6px);transition:opacity .8s ease,transform .8s var(--ease-premium),filter .8s ease}
+  .sec-head.reveal.in{filter:none}
+}
+
+/* ---------- 6. Preguntas frecuentes: la respuesta aparece en crossfade ---------- */
+.faq details[open] p{animation:tk-faq .4s var(--ease-premium)}
+@keyframes tk-faq{from{opacity:0;transform:translateY(-6px)}}
+
+/* ---------- 7. Asistente: abre y cierra desde el botón ---------- */
+.tk-panel{transform-origin:100% 100%}
+.tk-panel:not([hidden]){animation:tk-panel-in .32s var(--ease-premium)}
+.tk-panel.tk-cerrando{animation:tk-panel-out .2s var(--ease-io) both}
+@keyframes tk-panel-in{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@keyframes tk-panel-out{to{opacity:0;transform:translateY(6px) scale(.96)}}
+.tk-msg{animation:tk-msg .3s var(--ease-premium)}
+@keyframes tk-msg{from{opacity:0;transform:translateY(6px)}}
+
+/* ---------- Movimiento reducido: todo al instante ---------- */
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  .sec-head.reveal{filter:none!important}
+  .plan:hover,.card:hover,.step:hover,.mini-stickers .sticker:hover,.pal-strip span,.socials a{translate:none!important;scale:none!important}
+  .stk-zoom:hover .stk-box>.stk,.cat-teaser figure:hover .stk-box>.stk,.stk-card:hover{transform:none!important}
+}
+
+/* ---------- Cambio de tema: la "pintura" cubre toda la pantalla (sin elementos sueltos) ---------- */
+html.vt-tema .nav,html.vt-tema .nav .brand,html.vt-tema .nav .tema-sel{view-transition-name:none!important}
